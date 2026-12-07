@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMNI — Every Launch. In Your Wallet. · Elysium</title>
+<meta name="description" content="Hold one token. Own a slice of every new launch on Elysium. Fees sweep every launch, every round, and airdrop them to holders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a121e; --ink2:#0d1826; --paper:#f7f3ea; --paper2:#efe9db; --cream:#fbf9f3;
+  --emerald:#0e7c66; --emerald-b:#35c9a7; --gold:#c99b3f; --gold-b:#e8c37a;
+  --mut:#5c6658; --line:rgba(10,18,30,.14); --linel:rgba(247,243,234,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",monospace}
+.serif{font-family:Fraunces,serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,18,30,.55);border-bottom:1px solid var(--linel)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:11px;font-family:Fraunces,serif;font-size:23px;font-weight:600;letter-spacing:.14em}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--emerald-b);box-shadow:0 0 14px var(--emerald-b)}
+.logo small{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.22em;color:var(--gold-b);border:1px solid rgba(232,195,122,.45);padding:3px 7px;border-radius:99px;margin-left:4px}
+nav .links{display:flex;gap:30px;font-size:13px;color:#cfd6cf}
+nav .links a:hover{color:#fff}
+nav .cta{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font-weight:600}
+@media(max-width:760px){nav .links{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url('bg.webp') center 30%/cover no-repeat;transform:scale(1.04)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,30,.42) 0%,rgba(10,18,30,.05) 34%,rgba(10,18,30,.55) 68%,rgba(10,18,30,.94) 100%)}
+.hero .inner{position:relative;z-index:2;padding:150px 0 0}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.34em;color:var(--gold-b);text-transform:uppercase}
+.hero h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(46px,8.4vw,104px);line-height:1.02;letter-spacing:-.01em;margin:20px 0 8px;max-width:12.5em}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--gold-b)}
+.hero .sub{font-size:clamp(16px,2vw,20px);line-height:1.55;color:#dde4da;max-width:37em}
+.hero .sub b{color:#fff}
+.stats{position:relative;z-index:2;margin-top:52px;border-top:1px solid var(--linel);background:rgba(10,18,30,.45);backdrop-filter:blur(10px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);}
+.stat{padding:22px 20px 24px;border-left:1px solid var(--linel)}
+.stat:first-child{border-left:0}
+.stat .k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.24em;color:#9fb3a6;text-transform:uppercase}
+.stat .v{font-family:Fraunces,serif;font-size:clamp(24px,3vw,36px);margin-top:7px}
+.stat .v small{font-size:.52em;color:#aebba9}
+@media(max-width:860px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat{border-top:1px solid var(--linel)}}
+
+/* TICKER */
+.ticker{background:var(--ink2);border-block:1px solid var(--linel);overflow:hidden;padding:13px 0}
+.ticker .track{display:flex;gap:0;width:max-content;animation:tick 36s linear infinite}
+.ticker span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;color:#a9bfae;padding:0 26px;white-space:nowrap}
+.ticker span i{color:var(--gold-b);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:110px 0}
+.light{background:var(--paper);color:var(--ink)}
+.light2{background:var(--cream);color:var(--ink)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--emerald)}
+h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.08;margin:16px 0 18px;max-width:15em}
+h2 em{font-style:italic;color:var(--emerald)}
+.lede{font-size:17px;line-height:1.65;color:#3d463c;max-width:44em}
+.dark .lede{color:#b9c4b4}
+
+/* BASKET */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 48px -22px rgba(10,18,30,.28)}
+.card .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-family:Fraunces,serif;font-size:21px;color:#fff;background:var(--emerald)}
+.card:nth-child(2) .ic{background:var(--gold)} .card:nth-child(3) .ic{background:var(--ink)}
+.card h3{font-family:Fraunces,serif;font-size:23px;font-weight:600;margin:16px 0 8px}
+.card p{font-size:14.5px;line-height:1.6;color:#4a5347}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:38px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:#fff}
+.chip i{font-style:normal;color:var(--emerald);font-weight:600}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--linel);border-radius:18px;padding:26px;background:rgba(247,243,234,.03)}
+.step .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold-b);letter-spacing:.2em}
+.step h3{font-family:Fraunces,serif;font-size:22px;font-weight:600;margin:14px 0 9px}
+.step p{font-size:14px;line-height:1.6;color:#b9c4b4}
+
+/* TOKENOMICS */
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;margin-top:20px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.bar{margin-top:26px}
+.bar .row{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;margin-bottom:9px}
+.bar .track{height:12px;border-radius:99px;background:rgba(10,18,30,.09);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.rule{border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff}
+.rule .formula{font-family:Fraunces,serif;font-size:27px;margin:12px 0 6px}
+.rule .formula em{color:var(--emerald);font-style:italic}
+.rule p{font-size:14.5px;line-height:1.65;color:#4a5347}
+.rule ul{list-style:none;margin-top:16px}
+.rule li{font-size:14px;padding:10px 0;border-top:1px solid var(--line);color:#39413a}
+.rule li b{color:var(--ink)}
+
+/* ROUNDS */
+.empty{border:1.5px dashed rgba(10,18,30,.3);border-radius:18px;padding:52px 30px;text-align:center;margin-top:44px}
+.empty .big{font-family:Fraunces,serif;font-size:27px}
+.empty p{color:#5c6658;margin-top:9px;font-size:15px}
+.addr{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:rgba(10,18,30,.06);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;word-break:break-all;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.addr button{font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+
+/* FOOTER */
+footer{background:var(--ink);padding:90px 0 46px;text-align:center}
+footer .big{font-family:Fraunces,serif;font-weight:300;font-size:clamp(36px,6vw,68px);line-height:1.1}
+footer .big em{font-style:italic;color:var(--gold-b)}
+footer .fine{margin-top:56px;padding-top:24px;border-top:1px solid var(--linel);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:#8fa093}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span class="dot"></span>OMNI<small>CODENAME</small></a>
+  <div class="links"><a href="#basket">The Sweep</a><a href="#how">Dynamics</a><a href="#tokenomics">Tokenomics</a><a href="#proof">Proof</a><a href="#rounds">Rounds</a></div>
+  <a class="cta" href="#rounds">CA · SOON</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="bg"></div><div class="shade"></div>
+  <div class="inner wrap">
+    <div class="kicker">The Launch Index · Elysium</div>
+    <h1>Every launch.<br><em>In your wallet.</em></h1>
+    <p class="sub">You can't chase every token that launches on Elysium. <b>OMNI does it for you.</b> Every round, its fees sweep a slice of <b>every new launch</b> — and airdrop the whole basket to holders. One token. Every launch.</p>
+  </div>
+  <div class="stats"><div class="wrap">
+    <div class="stat"><div class="k">Next round</div><div class="v" id="cd">--:--</div></div>
+    <div class="stat"><div class="k">Rounds run</div><div class="v">0</div></div>
+    <div class="stat"><div class="k">Launches swept</div><div class="v">0</div></div>
+    <div class="stat"><div class="k">Airdropped to holders</div><div class="v">$0</div></div>
+    <div class="stat"><div class="k">$OMNI burned</div><div class="v">0</div></div>
+  </div></div>
+</header>
+
+<div class="ticker"><div class="track" id="tick"></div></div>
+
+<section class="light" id="basket"><div class="wrap">
+  <div class="eyebrow reveal">The Sweep</div>
+  <h2 class="reveal">One round buys <em>all of them.</em></h2>
+  <p class="lede reveal">Dozens of tokens launch on Elysium every day. Most die in an hour; a few run a hundred-fold — and nobody can pick them in advance. So OMNI doesn't pick. Each round the vault buys an equal slice of <b>every</b> new launch, and the full basket lands in holders' wallets. The winners pay for the losers. That's the whole trick.</p>
+  <div class="cards">
+    <div class="card reveal"><div class="ic">1</div><h3>Every launch, no exceptions</h3><p>If it launched on Elysium in the round window, it's in the basket — Eleos, Montra, every pad. No cherry-picking, no insider list, no favourites.</p></div>
+    <div class="card reveal"><div class="ic">2</div><h3>Equal slices</h3><p>The round's budget is split evenly across all launches. One runner outweighs fifty dead coins — the basket is built so a single 100x carries the round.</p></div>
+    <div class="card reveal"><div class="ic">3</div><h3>Straight to holders</h3><p>Nothing sits in the vault. Every token bought is airdropped the same round, weighted by how much you hold and how long you've held it.</p></div>
+  </div>
+  <div class="chips reveal" id="chips"></div>
+  <p class="mono reveal" style="font-size:11px;letter-spacing:.14em;color:#8a927f;margin-top:16px">↑ REAL LAUNCHES FROM TONIGHT'S ELYSIUM FEED — A ROUND SWEEPS NAMES LIKE THESE</p>
+</div></section>
+
+<section id="how" style="background:var(--ink)"><div class="wrap">
+  <div class="eyebrow reveal" style="color:var(--gold-b)">Dynamics</div>
+  <h2 class="reveal">Four steps, every round, <em style="color:var(--gold-b)">on chain.</em></h2>
+  <div class="steps">
+    <div class="step reveal"><div class="n">01</div><h3>Claim</h3><p>The keeper claims the round's $OMNI creator fees, paid in HYPE, straight into the vault. Every claim is a public transaction.</p></div>
+    <div class="step reveal"><div class="n">02</div><h3>Sweep</h3><p>70% of the round buys an equal slice of every token launched since the last round — bought in the open market, at the open price.</p></div>
+    <div class="step reveal"><div class="n">03</div><h3>Airdrop</h3><p>The whole basket is minted into claims and sent to holders, weighted by balance × time held. Hold more, hold longer, receive more of every launch.</p></div>
+    <div class="step reveal"><div class="n">04</div><h3>Burn &amp; repeat</h3><p>20% of the round buys $OMNI back and burns it. 10% stays in the vault as a reserve. An hour later, the cycle runs again.</p></div>
+  </div>
+</div></section>
+
+<section class="light2" id="tokenomics"><div class="wrap">
+  <div class="eyebrow reveal">Tokenomics</div>
+  <h2 class="reveal">Every fee, <em>accounted for.</em></h2>
+  <div class="split">
+    <div class="reveal">
+      <p class="lede">$OMNI trades on Elysium, paired with HYPE. Its creator fee is claimed every round and split three ways — no team wallet, no discretionary spend.</p>
+      <div class="bar"><div class="row"><span>THE SWEEP — BUYS EVERY LAUNCH</span><span>70%</span></div><div class="track"><div class="fill" data-w="70" style="background:var(--emerald)"></div></div></div>
+      <div class="bar"><div class="row"><span>BUYBACK &amp; BURN</span><span>20%</span></div><div class="track"><div class="fill" data-w="20" style="background:var(--gold)"></div></div></div>
+      <div class="bar"><div class="row"><span>VAULT RESERVE</span><span>10%</span></div><div class="track"><div class="fill" data-w="10" style="background:var(--ink)"></div></div></div>
+      <p class="mono" style="font-size:11px;letter-spacing:.14em;color:#8a927f;margin-top:26px">TOKEN — $OMNI (CODENAME) · CHAIN — ELYSIUM · ROUNDS — EVERY HOUR · FEES PAID IN — HYPE</p>
+    </div>
+    <div class="rule reveal">
+      <div class="eyebrow">Holder rule</div>
+      <div class="formula">Your weight = <em>balance × time held</em></div>
+      <p>Every airdrop is split by weight, so patience compounds. Time held counts up to 30 days.</p>
+      <ul>
+        <li><b>Sell to zero</b> — your clock resets.</li>
+        <li><b>Small wallet?</b> You still receive every launch — just a smaller slice of each.</li>
+        <li><b>Nothing is locked.</b> Sell any airdropped token the moment it lands.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="light" id="proof"><div class="wrap">
+  <div class="eyebrow reveal">Proof</div>
+  <h2 class="reveal">Bought in the open. <em>Check it yourself.</em></h2>
+  <p class="lede reveal">The vault address is public and every sweep is a set of ordinary market buys anyone can replay on the explorer. No OTC deals, no team allocations from the basket — what the round bought is what holders receive, one to one.</p>
+  <div class="addr reveal"><span>VAULT — TO BE PUBLISHED AT LAUNCH</span><button onclick="this.textContent='SOON'">COPY</button></div>
+  <div class="addr reveal"><span>TOKEN — CA ANNOUNCED AT LAUNCH</span><button onclick="this.textContent='SOON'">COPY</button></div>
+</div></section>
+
+<section class="light2" id="rounds"><div class="wrap">
+  <div class="eyebrow reveal">Recent rounds</div>
+  <h2 class="reveal">Every basket, <em>on the record.</em></h2>
+  <div class="empty reveal">
+    <div class="big">No rounds yet</div>
+    <p>The first round runs at launch. Each one will appear here — every launch swept, every buy, every airdrop, with links to every transaction.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">Hold OMNI.<br><em>Own every launch.</em></div>
+  <div class="fine"><span>OMNI — CODENAME · FINAL NAME AT LAUNCH</span><span>BUILT ON ELYSIUM</span><span>© 2026</span></div>
+</div></footer>
+
+<script>
+const names=["BODOG","BTC","WOOF","HEX","MIAOMIAO","SUNBEAM","TERMINUS","BlindCat","HYPEPE","CANTILEVER","VECTIS","QDAY","KVARNX","VOLE"];
+const tick=document.getElementById('tick');
+const seq=names.map(n=>`<span><i>◆</i>&nbsp; ${n} · ELYSIUM</span>`).join('');
+tick.innerHTML=seq+seq;
+document.getElementById('chips').innerHTML=names.slice(0,10).map(n=>`<span class="chip"><i>✓</i> ${n}</span>`).join('');
+function cd(){const d=new Date();const s=3600-(d.getMinutes()*60+d.getSeconds());const m=String(Math.floor(s/60)).padStart(2,'0');const ss=String(s%60).padStart(2,'0');document.getElementById('cd').innerHTML=m+':'+ss+' <small>to round one</small>';}
+cd();setInterval(cd,1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');}}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
